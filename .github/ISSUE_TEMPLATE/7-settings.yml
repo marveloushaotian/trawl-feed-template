@@ -21,7 +21,7 @@ body:
     id: timezone
     attributes:
       label: Timezone
-      description: Leave blank to keep.
+      description: Your city or country, e.g. Helsinki. Leave blank to keep.
   - type: input
     id: feed_title
     attributes:

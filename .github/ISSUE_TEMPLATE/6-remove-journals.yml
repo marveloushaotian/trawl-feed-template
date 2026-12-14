@@ -1,0 +1,11 @@
+name: Remove journals
+description: Stop searching journals; each name is matched to a journal the feed has.
+title: "Remove journals"
+body:
+  - type: textarea
+    id: names
+    attributes:
+      label: Journals to remove
+      description: "One per line. Full names, abbreviations and small typos are all fine; the answer says what was removed."
+    validations:
+      required: true

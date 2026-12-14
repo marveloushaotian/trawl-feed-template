@@ -6,7 +6,7 @@ body:
     id: names
     attributes:
       label: Journal names
-      description: "Full names, one per line, e.g. Nucleic Acids Research. To remove a journal, delete its line in config/sources.yaml."
+      description: "One per line. Full names, abbreviations (NAR, ISME J) and small typos are all fine; the answer says what each was read as."
     validations:
       required: true
   - type: checkboxes

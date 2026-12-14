@@ -13,7 +13,7 @@ body:
     id: examples
     attributes:
       label: Papers you would always want to read (optional, and the best thing you can add)
-      description: "Links or DOIs of 3-10 papers, one per line. Your profile is shaped so that papers like them are graded Core."
+      description: "Links, DOIs, PMIDs or titles of 3-10 papers, one per line. Your profile is shaped so that papers like them are graded Core."
   - type: textarea
     id: journals
     attributes:
@@ -29,7 +29,7 @@ body:
     id: timezone
     attributes:
       label: Timezone
-      description: "Your day starts at midnight here, e.g. Europe/Helsinki."
+      description: "Your city or country, e.g. Helsinki; the feed's day starts at your midnight."
       value: UTC
   - type: input
     id: feed_title

@@ -44,14 +44,17 @@ it into a file, an issue or a commit, because the repository may be public.
    Set up** and fill in the form:
    - *Your research*: one paragraph, in any language (see below);
    - *Papers you would always want to read* (optional, and the best thing you can
-     add): links or DOIs of 3-10 papers. Your profile is shaped so that papers like
-     them are graded Core;
-   - *Journals whose every article you want* (optional): full names, one per line;
+     add): 3-10 papers, one per line, as links (journal, PubMed, bioRxiv), DOIs,
+     PMIDs or just their titles. Your profile is shaped so that papers like them are
+     graded Core;
+   - *Journals whose every article you want* (optional): one per line; full names,
+     abbreviations (`NAR`) and small typos are all fine;
    - *Language* of the one-line finding and reason (`en`, or a name such as `Finnish`),
-     and your *Timezone*, e.g. `Europe/Helsinki`.
+     and your *Timezone*: your city or country, e.g. `Helsinki`.
 
    Press **Create**. In about ten minutes the issue gets an answer: what was written,
-   how many journals were found, and roughly how many papers a day the feed will see.
+   which journals and example papers were found and what each name was read as, and
+   roughly how many papers a day the feed will see.
    Claude writes your research profile (`config/profile.md`) and where to look
    (`config/sources.yaml`), and a first screen of the last seven days fills the
    repository's front page.
@@ -98,10 +101,11 @@ also emails it to you).
   Medium, papers just below High), the language, the timezone and the title. Core
   and High are always graded and kept, so switching between the first two relists
   earlier days at once. Medium is graded from the next run on.
-- **Add journals**: full names, one per line. Each is looked up and checked; a name
-  that matches no journal is reported, not guessed. Tick *broad journals* to grade
-  only their articles on your topic. To remove a journal, delete its line in
-  `config/sources.yaml`.
+- **Add journals** and **Remove journals**: one name per line; full names,
+  abbreviations and small typos are all fine. The answer says what each name was
+  read as; a name close to several journals is not guessed, and the answer lists
+  them so you can pick. Tick *broad journals* to grade only their articles on your
+  topic.
 - **Backfill past months**: screen past months into the archive, e.g.
   `2025-01..2025-12`, at about $1 a month. A paper is never graded twice.
 - **Set up** again with *Replace* ticked starts over with a new description.
