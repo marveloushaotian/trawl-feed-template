@@ -94,6 +94,14 @@ The profile is drafted from it, so the more concrete, the better. Say:
   two at any time and earlier days are listed again. Medium is graded only while
   it is in the list, from the next run on.
 
+- **The easiest way: tell it what it got wrong.** Run **Actions > Tune** with the
+  links (or DOIs) of papers it listed that you did not want, papers you wanted that
+  it missed, and a sentence on why. Claude proposes a change to your profile, then
+  grades about 200 recent papers with the old and the new profile side by side. The
+  change is saved only if your papers now go where you want and the daily list would
+  not balloon; the run's summary page shows what changed and every number. A run
+  takes about ten minutes and costs well under a dollar. Tick *undo* to put back the
+  profile from before the most recent Tune.
 - **What counts as worth reading** lives only in `config/profile.md`. Edit it in
   plain words: add a research line, give an example of a paper you want, name a
   kind of paper you keep getting and do not want. The next run uses it.
@@ -103,7 +111,7 @@ The profile is drafted from it, so the more concrete, the better. Say:
   PubMed and medRxiv. To add a journal, run **Add journals** (below) with its
   name; to remove one, delete its line.
 - **Too many papers, or too far from your work?** Say so in the profile, in one
-  sentence: "Papers on other hosts are High only when the method applies directly
+  sentence (or with Tune): "Papers on other hosts are High only when the method applies directly
   to corals." A first draft is usually too generous with High.
 - A change applies to papers graded from then on. A paper is graded once and
   never again, so the papers already listed keep their grades.
