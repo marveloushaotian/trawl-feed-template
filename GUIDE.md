@@ -117,12 +117,22 @@ else are ignored, so a public repository cannot spend your key.
 **Run now** instead of waiting: **Actions > daily > Run workflow**; tick *dry_run*
 to run everything and commit nothing.
 
-## Reading it in a feed reader
+## Reading it
 
-Each run also writes `feed.xml`, an RSS feed of the same papers. The README's
-last lines give its address; paste it into any feed reader (Feedly, Inoreader,
-NetNewsWire, Thunderbird, ...). This works for a public repository only: a feed
-reader cannot open a private one.
+- **As a web page** (the easiest to read): turn on GitHub Pages once. In your
+  repository, **Settings > Pages**, under *Build and deployment* choose *Deploy from
+  a branch*, branch `main`, folder `/docs`, and Save. A minute later the page is at
+  `https://<your-user>.github.io/<repository>/`; the README's last lines give the
+  exact address. It shows the recent days and the whole archive, with search, a
+  filter by grade, 👎 / 👍 on every paper, and read marks kept in your browser
+  (keys: `j` / `k` to move, `o` to open, `x` to mark read). Anyone with the address
+  can open it. On a free GitHub account, Pages works for public repositories only.
+- **In a feed reader**: each run also writes `feed.xml`, an RSS feed of the same
+  papers. The README's last lines give its address; paste it into any feed reader
+  (Feedly, Inoreader, NetNewsWire, Thunderbird, ...). This works for a public
+  repository only: a feed reader cannot open a private one.
+- **On GitHub**: the repository's front page lists the last two weeks, and
+  `archive/` has every month.
 
 ## Cost
 
