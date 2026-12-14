@@ -11,6 +11,9 @@ on:
       examples:
         description: "Optional but worth it: DOIs of 3-10 papers you would always want to read, separated by spaces"
         default: ""
+      journals:
+        description: "Optional: journals whose every article you want, by full name, separated by semicolons"
+        default: ""
       language:
         description: "Language for the one-line finding and reason (en, or a language name such as Finnish)"
         default: "en"
@@ -38,6 +41,7 @@ jobs:
     with:
       description: ${{ github.event.inputs.description }}
       examples: ${{ github.event.inputs.examples }}
+      journals: ${{ github.event.inputs.journals }}
       language: ${{ github.event.inputs.language }}
       timezone: ${{ github.event.inputs.timezone }}
       title: ${{ github.event.inputs.title }}

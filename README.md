@@ -46,6 +46,9 @@ it into a file, an issue or a commit, because the repository may be public.
      would always want to read, e.g. `10.1038/s41586-024-07000-1 10.1101/2025.01.02.123456`.
      Set up reads their abstracts and shapes the profile so that papers like them
      are graded Core;
+   - *journals* (optional): journals whose every article you want, by full name,
+     separated by semicolons, e.g. `Nucleic Acids Research; mBio`. Set up adds
+     them to whatever it proposes;
    - *language*: the language of the one-line finding and reason (`en`, or a language name such as `Finnish`);
    - *timezone*: where you are, e.g. `Europe/Helsinki`; the feed's day starts at your midnight.
 
@@ -97,8 +100,8 @@ The profile is drafted from it, so the more concrete, the better. Say:
 - **Where it looks** lives in `config/sources.yaml`: `journals_all` (every article
   graded), `journals_filtered` (broad journals, only articles matching
   `topic_terms`), `biorxiv_categories`, and `keyword_sets` searched across all of
-  PubMed and medRxiv. A journal entry needs its ISSNs:
-  `- {ta: "mBio", issn: [2150-7511]}`.
+  PubMed and medRxiv. To add a journal, run **Add journals** (below) with its
+  name; to remove one, delete its line.
 - **Too many papers, or too far from your work?** Say so in the profile, in one
   sentence: "Papers on other hosts are High only when the method applies directly
   to corals." A first draft is usually too generous with High.
@@ -111,9 +114,20 @@ The profile is drafted from it, so the more concrete, the better. Say:
 
 - **daily > Run workflow**: run now instead of waiting. *dry_run* runs everything
   and commits nothing, which is a safe way to test a change.
+- **Add journals**: give full journal names separated by semicolons. Each is
+  looked up and its ISSNs written to `config/sources.yaml`; a name that matches no
+  journal is reported on the run's summary page, not guessed. Tick *filtered* for
+  a broad journal, to grade only its articles on your topic.
 - **backfill**: screen past months into the archive, e.g. `2025-01..2025-12`.
   About $1 a month of papers. A paper is never graded twice, so re-running a
   month costs nothing.
+
+## Reading it in a feed reader
+
+Each run also writes `feed.xml`, an RSS feed of the same papers. The README's
+last lines give its address; paste it into any feed reader (Feedly, Inoreader,
+NetNewsWire, Thunderbird, ...). This works for a public repository only: a feed
+reader cannot open a private one.
 
 ## Cost
 

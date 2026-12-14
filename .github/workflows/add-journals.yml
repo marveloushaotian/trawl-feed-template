@@ -1,0 +1,29 @@
+name: Add journals
+
+# Add journals by name; each is checked and its ISSNs looked up before it is written
+# to config/sources.yaml. To remove one, delete its line from that file.
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Full journal names, separated by semicolons, e.g. Nucleic Acids Research; mBio"
+        required: true
+      filtered:
+        description: "Broad journals: grade only articles matching topic_terms"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trawl-daily
+  cancel-in-progress: false
+
+jobs:
+  add:
+    uses: marveloushaotian/trawl-engine/.github/workflows/journals.yml@main
+    with:
+      names: ${{ github.event.inputs.names }}
+      filtered: ${{ github.event.inputs.filtered == 'true' }}
+    secrets: inherit
