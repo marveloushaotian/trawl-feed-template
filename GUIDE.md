@@ -91,7 +91,8 @@ also emails it to you).
   Applying works like this: Claude proposes the smallest change to your profile that
   puts these papers where you want them, then grades about 200 recent papers with
   the old and the new profile side by side. The change is saved only if the daily
-  list would not balloon. The answer shows what changed and every number. About ten
+  list would neither balloon nor drop many papers it listed recently; otherwise your
+  feedback stays open for the next try. The answer shows what changed and every number. About ten
   minutes, well under a dollar. **Undo the last tune** puts the old profile back.
 - **Settings**: how much is listed (Core only; Core and High, the default; or also
   Medium, papers just below High), the language, the timezone and the title. Core

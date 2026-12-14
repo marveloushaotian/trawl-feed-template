@@ -12,4 +12,4 @@ body:
     attributes:
       label: Options
       options:
-        - label: Save the change even if the daily list would grow a lot
+        - label: Save the change even if a check fails
