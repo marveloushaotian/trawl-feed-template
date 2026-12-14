@@ -8,6 +8,9 @@ on:
       description:
         description: "Your research in a paragraph: field, organisms or systems, data, methods, current projects, and what you do NOT want to see"
         required: true
+      examples:
+        description: "Optional but worth it: DOIs of 3-10 papers you would always want to read, separated by spaces"
+        default: ""
       language:
         description: "Language for the one-line finding and reason (en, or a language name such as Finnish)"
         default: "en"
@@ -34,6 +37,7 @@ jobs:
     uses: marveloushaotian/trawl-engine/.github/workflows/setup.yml@main
     with:
       description: ${{ github.event.inputs.description }}
+      examples: ${{ github.event.inputs.examples }}
       language: ${{ github.event.inputs.language }}
       timezone: ${{ github.event.inputs.timezone }}
       title: ${{ github.event.inputs.title }}

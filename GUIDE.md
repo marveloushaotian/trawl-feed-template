@@ -42,6 +42,10 @@ it into a file, an issue or a commit, because the repository may be public.
 
 3. **Describe your research.** Go to **Actions > Set up > Run workflow** and fill in:
    - *description*: one paragraph, in any language (see below);
+   - *examples* (optional, and the best thing you can add): DOIs of 3-10 papers you
+     would always want to read, e.g. `10.1038/s41586-024-07000-1 10.1101/2025.01.02.123456`.
+     Set up reads their abstracts and shapes the profile so that papers like them
+     are graded Core;
    - *language*: the language of the one-line finding and reason (`en`, or a language name such as `Finnish`);
    - *timezone*: where you are, e.g. `Europe/Helsinki`; the feed's day starts at your midnight.
 
@@ -77,6 +81,15 @@ The profile is drafted from it, so the more concrete, the better. Say:
 > eukaryotic or human viruses, clinical isolate outbreaks, or wet-lab protocols.
 
 ## Changing what it selects
+
+- **How much you see**: `show` in `config/sources.yaml`.
+  - `show: [core]`: only papers squarely on your research lines;
+  - `show: [core, high]`: also transferable methods and findings (the default);
+  - `show: [core, high, medium]`: also papers just below High, worth a glance.
+
+  Core and High are always graded and kept, so you can switch between the first
+  two at any time and earlier days are listed again. Medium is graded only while
+  it is in the list, from the next run on.
 
 - **What counts as worth reading** lives only in `config/profile.md`. Edit it in
   plain words: add a research line, give an example of a paper you want, name a
