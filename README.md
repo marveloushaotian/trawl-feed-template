@@ -7,13 +7,26 @@ repository's README: title, journal, date, a one-line finding and a one-line
 reason it matters to you. Everything it selects is also kept in a
 month-by-month archive.
 
+Two rows from a test feed set up for coral reef microbiomes:
+
+| Grade | Paper | Source | Published | Key finding | Why it matters |
+|---|---|---|---|---|---|
+| High | [Double threat: Benzo[a]pyrene and warming trigger more-than-additive coral bleaching ...](https://doi.org/10.1016/j.marpolbul.2026.120681) — Pei Y et al. | Mar Pollut Bull | 2026-12-11 | In *Pocillopora damicornis*, sub-lethal warming disrupts BCAA metabolism, ER protein processing and symbiotic bacteria before visible bleaching. | Shows pre-bleaching bacterial shifts; useful for early-warning indicators, though it is a pollutant experiment, not a field heatwave study. |
+| High | [Marine heat waves in vulnerable coral reef regions are skillfully predictable on multi-year timescales](https://doi.org/10.1038/s41467-026-78279-1) — Karwat A et al. | Nat Commun | 2026-10-27 | Heatwave frequency and intensity are predictable months to years ahead across 12 reef regions. | Informs when to sample before, during and after a heatwave; no microbial data, so not core. |
+
+Grades are **Core** (directly on one of your research lines) and **High** (not a
+direct hit, but the method transfers or the finding is worth knowing); everything
+else is left out.
+
 It runs on GitHub Actions. Nothing runs on your computer, and you write no code.
 The code lives in [trawl-engine](https://github.com/marveloushaotian/trawl-engine);
 this repository only holds your description, your settings and your results.
 
 ## Setting it up (about ten minutes)
 
-You need a GitHub account and an Anthropic API key (`sk-ant-...`).
+You need a GitHub account and an Anthropic API key (`sk-ant-...`). If someone
+gave you a key, it belongs only in the repository secret of step 2: never paste
+it into a file, an issue or a commit, because the repository may be public.
 
 1. **Make your own copy.** At the top of the template's page, click
    **Use this template > Create a new repository**. Give it a name, choose public
@@ -73,7 +86,13 @@ The profile is drafted from it, so the more concrete, the better. Say:
   `topic_terms`), `biorxiv_categories`, and `keyword_sets` searched across all of
   PubMed and medRxiv. A journal entry needs its ISSNs:
   `- {ta: "mBio", issn: [2150-7511]}`.
-- **Start over**: run Set up again with *overwrite* ticked.
+- **Too many papers, or too far from your work?** Say so in the profile, in one
+  sentence: "Papers on other hosts are High only when the method applies directly
+  to corals." A first draft is usually too generous with High.
+- A change applies to papers graded from then on. A paper is graded once and
+  never again, so the papers already listed keep their grades.
+- **Start over**: run Set up again with *overwrite* ticked. The same rule holds:
+  the new profile grades new papers.
 
 ## Other things you can run (Actions tab)
 
@@ -87,7 +106,8 @@ The profile is drafted from it, so the more concrete, the better. Say:
 
 About $0.0002 per paper graded. A daily run grades a few hundred papers, so a
 few cents a day, under $2 a month. A run grades at most 900 papers
-(`max_candidates` in `sources.yaml`). Set up itself costs a few cents.
+(`max_candidates` in `sources.yaml`). Set up itself costs well under a dollar; its
+summary page shows the exact amount.
 
 ## When something looks wrong
 
