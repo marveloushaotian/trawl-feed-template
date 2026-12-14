@@ -42,7 +42,7 @@ it into a file, an issue or a commit, because the repository may be public.
 
 3. **Describe your research.** Go to **Actions > Set up > Run workflow** and fill in:
    - *description*: one paragraph, in any language (see below);
-   - *language*: the language of the one-line finding and reason (`en`, `zh`, `fi`, ...);
+   - *language*: the language of the one-line finding and reason (`en`, or a language name such as `Finnish`);
    - *timezone*: where you are, e.g. `Europe/Helsinki`; the feed's day starts at your midnight.
 
    Set up runs for about five to ten minutes. Claude writes your research profile

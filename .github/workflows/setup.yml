@@ -9,7 +9,7 @@ on:
         description: "Your research in a paragraph: field, organisms or systems, data, methods, current projects, and what you do NOT want to see"
         required: true
       language:
-        description: "Language for the one-line finding and reason (en, zh, or a language name)"
+        description: "Language for the one-line finding and reason (en, or a language name such as Finnish)"
         default: "en"
       timezone:
         description: "Your timezone, e.g. Europe/Helsinki; the feed's day starts at midnight there"
