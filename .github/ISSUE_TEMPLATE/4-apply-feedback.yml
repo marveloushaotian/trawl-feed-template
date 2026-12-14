@@ -1,0 +1,15 @@
+name: Apply my feedback now
+description: Turn your open "Not for me" and "More like this" feedback into a profile change, without waiting for Monday.
+title: "Apply my feedback"
+body:
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything to add to your feedback? (optional)
+      description: "A general note, e.g. fewer reviews, or other hosts only when the method applies to my system."
+  - type: checkboxes
+    id: options
+    attributes:
+      label: Options
+      options:
+        - label: Save the change even if the daily list would grow a lot

@@ -1,0 +1,30 @@
+name: forms
+
+# Acts on the forms under Issues > New issue, and every Monday applies the open
+# "Not for me" / "More like this" feedback in one tune.
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: trawl-daily
+  cancel-in-progress: false
+
+jobs:
+  act:
+    # the template has no feed; strangers' issues must not spend the key
+    if: >-
+      github.repository != 'marveloushaotian/trawl-feed-template' &&
+      (github.event_name != 'issues' ||
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    uses: marveloushaotian/trawl-engine/.github/workflows/issue.yml@main
+    with:
+      mode: ${{ github.event_name == 'issues' && 'issue' || 'apply' }}
+    secrets: inherit

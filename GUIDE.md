@@ -40,31 +40,24 @@ it into a file, an issue or a commit, because the repository may be public.
    Optionally add `NCBI_API_KEY` too (a free key from your NCBI account), which
    makes PubMed queries more reliable.
 
-3. **Describe your research.** Go to **Actions > Set up > Run workflow** and fill in:
-   - *description*: one paragraph, in any language (see below);
-   - *examples* (optional, and the best thing you can add): DOIs of 3-10 papers you
-     would always want to read, e.g. `10.1038/s41586-024-07000-1 10.1101/2025.01.02.123456`.
-     Set up reads their abstracts and shapes the profile so that papers like them
-     are graded Core;
-   - *journals* (optional): journals whose every article you want, by full name,
-     separated by semicolons, e.g. `Nucleic Acids Research; mBio`. Set up adds
-     them to whatever it proposes;
-   - *language*: the language of the one-line finding and reason (`en`, or a language name such as `Finnish`);
-   - *timezone*: where you are, e.g. `Europe/Helsinki`; the feed's day starts at your midnight.
+3. **Describe your research.** In your repository, open **Issues > New issue >
+   Set up** and fill in the form:
+   - *Your research*: one paragraph, in any language (see below);
+   - *Papers you would always want to read* (optional, and the best thing you can
+     add): links or DOIs of 3-10 papers. Your profile is shaped so that papers like
+     them are graded Core;
+   - *Journals whose every article you want* (optional): full names, one per line;
+   - *Language* of the one-line finding and reason (`en`, or a name such as `Finnish`),
+     and your *Timezone*, e.g. `Europe/Helsinki`.
 
-   Set up runs for about five to ten minutes. Claude writes your research profile
-   (`config/profile.md`) and the list of places to look (`config/sources.yaml`),
-   every journal is checked against Crossref, and a first screen of the last
-   seven days fills this README. The run's summary page reports what was written
-   and roughly how many papers a day the feed will see.
+   Press **Create**. In about ten minutes the issue gets an answer: what was written,
+   how many journals were found, and roughly how many papers a day the feed will see.
+   Claude writes your research profile (`config/profile.md`) and where to look
+   (`config/sources.yaml`), and a first screen of the last seven days fills the
+   repository's front page.
 
-4. **Read what it wrote.** Open `config/profile.md` and `config/sources.yaml`
-   and fix anything that is off: click the file, then the pencil icon, edit,
-   and commit. The next run uses your edits.
-
-From then on it runs by itself once a day. If Actions shows a run did nothing,
-that is normal: the schedule fires every hour and only the first trigger of the
-day does the work.
+From then on it runs by itself once a day. You change it with the same kind of
+forms, below; you never need to edit a file, though you can.
 
 ### Writing the description
 
@@ -85,50 +78,43 @@ The profile is drafted from it, so the more concrete, the better. Say:
 
 ## Changing what it selects
 
-- **How much you see**: `show` in `config/sources.yaml`.
-  - `show: [core]`: only papers squarely on your research lines;
-  - `show: [core, high]`: also transferable methods and findings (the default);
-  - `show: [core, high, medium]`: also papers just below High, worth a glance.
+Everything below is a form under **Issues > New issue**. Fill it in, press
+**Create**, and the answer appears in the same issue a few minutes later (GitHub
+also emails it to you).
 
-  Core and High are always graded and kept, so you can switch between the first
-  two at any time and earlier days are listed again. Medium is graded only while
-  it is in the list, from the next run on.
+- **👎 / 👍 next to every paper.** Click 👎 on a paper you did not want or 👍 on one
+  you want more of: a form opens with the paper already filled in; add a sentence
+  on why if you like, and press **Create**. For a paper the feed missed, open
+  **More like this** and paste its link. Feedback is collected and applied once a
+  week (Mondays), or at once with **Apply my feedback now**.
 
-- **The easiest way: tell it what it got wrong.** Run **Actions > Tune** with the
-  links (or DOIs) of papers it listed that you did not want, papers you wanted that
-  it missed, and a sentence on why. Claude proposes a change to your profile, then
-  grades about 200 recent papers with the old and the new profile side by side. The
-  change is saved only if your papers now go where you want and the daily list would
-  not balloon; the run's summary page shows what changed and every number. A run
-  takes about ten minutes and costs well under a dollar. Tick *undo* to put back the
-  profile from before the most recent Tune.
-- **What counts as worth reading** lives only in `config/profile.md`. Edit it in
-  plain words: add a research line, give an example of a paper you want, name a
-  kind of paper you keep getting and do not want. The next run uses it.
-- **Where it looks** lives in `config/sources.yaml`: `journals_all` (every article
-  graded), `journals_filtered` (broad journals, only articles matching
-  `topic_terms`), `biorxiv_categories`, and `keyword_sets` searched across all of
-  PubMed and medRxiv. To add a journal, run **Add journals** (below) with its
-  name; to remove one, delete its line.
-- **Too many papers, or too far from your work?** Say so in the profile, in one
-  sentence (or with Tune): "Papers on other hosts are High only when the method applies directly
-  to corals." A first draft is usually too generous with High.
-- A change applies to papers graded from then on. A paper is graded once and
-  never again, so the papers already listed keep their grades.
-- **Start over**: run Set up again with *overwrite* ticked. The same rule holds:
-  the new profile grades new papers.
+  Applying works like this: Claude proposes the smallest change to your profile that
+  puts these papers where you want them, then grades about 200 recent papers with
+  the old and the new profile side by side. The change is saved only if the daily
+  list would not balloon. The answer shows what changed and every number. About ten
+  minutes, well under a dollar. **Undo the last tune** puts the old profile back.
+- **Settings**: how much is listed (Core only; Core and High, the default; or also
+  Medium, papers just below High), the language, the timezone and the title. Core
+  and High are always graded and kept, so switching between the first two relists
+  earlier days at once. Medium is graded from the next run on.
+- **Add journals**: full names, one per line. Each is looked up and checked; a name
+  that matches no journal is reported, not guessed. Tick *broad journals* to grade
+  only their articles on your topic. To remove a journal, delete its line in
+  `config/sources.yaml`.
+- **Backfill past months**: screen past months into the archive, e.g.
+  `2025-01..2025-12`, at about $1 a month. A paper is never graded twice.
+- **Set up** again with *Replace* ticked starts over with a new description.
 
-## Other things you can run (Actions tab)
+A change applies to papers graded from then on; papers already listed keep their
+grades. You can also edit `config/profile.md` (what counts as worth reading, in
+plain words) and `config/sources.yaml` (where it looks) directly: click the file,
+then the pencil icon.
 
-- **daily > Run workflow**: run now instead of waiting. *dry_run* runs everything
-  and commits nothing, which is a safe way to test a change.
-- **Add journals**: give full journal names separated by semicolons. Each is
-  looked up and its ISSNs written to `config/sources.yaml`; a name that matches no
-  journal is reported on the run's summary page, not guessed. Tick *filtered* for
-  a broad journal, to grade only its articles on your topic.
-- **backfill**: screen past months into the archive, e.g. `2025-01..2025-12`.
-  About $1 a month of papers. A paper is never graded twice, so re-running a
-  month costs nothing.
+Only you (and collaborators you add) can use these forms: issues opened by anyone
+else are ignored, so a public repository cannot spend your key.
+
+**Run now** instead of waiting: **Actions > daily > Run workflow**; tick *dry_run*
+to run everything and commit nothing.
 
 ## Reading it in a feed reader
 
@@ -150,7 +136,9 @@ summary page shows the exact amount.
   Actions; a run that says "already ran" or "last run was ... ago" is fine.
 - **A red run**: open it and read the failed step. "Add an ANTHROPIC_API_KEY
   secret" means step 2 is missing or the name is misspelled.
-- **"This feed is not set up yet"**: run Set up.
+- **"This feed is not set up yet"**: open the Set up form (Issues > New issue).
+- **A form got no answer**: look at Actions > forms. Forms work only in your own
+  copy, not on the template.
 - **Scheduled runs stopped**: GitHub pauses schedules in repositories with no
   activity for 60 days. The daily commits normally prevent that; if it happens,
   open Actions and re-enable the daily workflow.

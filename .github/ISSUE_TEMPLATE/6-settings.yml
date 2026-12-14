@@ -1,0 +1,29 @@
+name: Settings
+description: How much the feed lists, its language, timezone and title.
+title: "Settings"
+body:
+  - type: dropdown
+    id: show
+    attributes:
+      label: Papers to list
+      options:
+        - Keep as it is
+        - Core only (squarely on my research lines)
+        - Core and High (also transferable methods and findings)
+        - Core, High and Medium (also papers just below High)
+      default: 0
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Leave blank to keep.
+  - type: input
+    id: timezone
+    attributes:
+      label: Timezone
+      description: Leave blank to keep.
+  - type: input
+    id: feed_title
+    attributes:
+      label: Feed title
+      description: Leave blank to keep.

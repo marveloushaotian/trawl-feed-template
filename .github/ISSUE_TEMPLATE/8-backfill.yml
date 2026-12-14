@@ -1,0 +1,17 @@
+name: Backfill past months
+description: Screen past months into the archive, at about $1 a month.
+title: "Backfill"
+body:
+  - type: input
+    id: months
+    attributes:
+      label: Months to backfill
+      description: "2026-09, a list 2026-08,2026-09, or a range 2025-11..2026-08."
+    validations:
+      required: true
+  - type: checkboxes
+    id: options
+    attributes:
+      label: Options
+      options:
+        - label: Fetch these months again (only papers never graded are paid for)

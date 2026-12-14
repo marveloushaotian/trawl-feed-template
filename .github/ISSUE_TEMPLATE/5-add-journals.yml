@@ -1,0 +1,17 @@
+name: Add journals
+description: Add journals by name; each is looked up and checked before it is added.
+title: "Add journals"
+body:
+  - type: textarea
+    id: names
+    attributes:
+      label: Journal names
+      description: "Full names, one per line, e.g. Nucleic Acids Research. To remove a journal, delete its line in config/sources.yaml."
+    validations:
+      required: true
+  - type: checkboxes
+    id: broad
+    attributes:
+      label: Broad journals
+      options:
+        - label: These are broad journals; grade only their articles on my topic

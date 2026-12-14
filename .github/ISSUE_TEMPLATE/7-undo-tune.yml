@@ -1,0 +1,11 @@
+name: Undo the last tune
+description: Put back the profile from before the most recent change made from your feedback.
+title: "Undo the last tune"
+body:
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Undo the last Tune
+      options:
+        - label: Put back the profile from before the most recent tune
+          required: true

@@ -1,0 +1,43 @@
+name: Set up
+description: Describe your research; Claude writes your feed's profile and sources and runs a first screen.
+title: "Set up"
+body:
+  - type: textarea
+    id: research
+    attributes:
+      label: Your research
+      description: "One paragraph, in any language: your field and systems, your data and methods, your current projects (most important first), and what is near your field but NOT interesting to you."
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Papers you would always want to read (optional, and the best thing you can add)
+      description: "Links or DOIs of 3-10 papers, one per line. Your profile is shaped so that papers like them are graded Core."
+  - type: textarea
+    id: journals
+    attributes:
+      label: Journals whose every article you want (optional)
+      description: "Full names, one per line, e.g. Nucleic Acids Research. Claude adds the rest."
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: "Language of the one-line finding and reason: en, or a name such as Finnish."
+      value: en
+  - type: input
+    id: timezone
+    attributes:
+      label: Timezone
+      description: "Your day starts at midnight here, e.g. Europe/Helsinki."
+      value: UTC
+  - type: input
+    id: feed_title
+    attributes:
+      label: Feed title (optional)
+  - type: checkboxes
+    id: replace
+    attributes:
+      label: Replace
+      options:
+        - label: Replace a profile that is already set up

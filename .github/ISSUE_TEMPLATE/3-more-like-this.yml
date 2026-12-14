@@ -1,0 +1,15 @@
+name: More like this
+description: A paper you want more of, listed or missed. Collected and applied in the weekly tune.
+title: "More like this"
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper you want more of
+      description: Its link or DOI.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why (optional)

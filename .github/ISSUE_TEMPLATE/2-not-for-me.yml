@@ -1,0 +1,16 @@
+name: Not for me
+description: A listed paper you did not want. Collected and applied in the weekly tune.
+title: "Not for me"
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper you do not want
+      description: Its link or DOI.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why (optional)
+      description: "One sentence helps most, e.g. clinical isolates are not my field."
