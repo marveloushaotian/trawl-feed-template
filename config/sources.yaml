@@ -1,0 +1,8 @@
+# trawl sources: where the feed looks. Actions > Set up writes this file from your
+# description; until then it only names the feed.
+
+feed:
+  title: trawl
+  description: New papers screened daily
+  timezone: UTC
+  language: en

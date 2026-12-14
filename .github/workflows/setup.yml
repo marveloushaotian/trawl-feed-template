@@ -1,0 +1,41 @@
+name: Set up
+
+# Run once: Claude drafts config/profile.md and config/sources.yaml from your
+# description, commits them, and runs a first screen over the last 7 days.
+on:
+  workflow_dispatch:
+    inputs:
+      description:
+        description: "Your research in a paragraph: field, organisms or systems, data, methods, current projects, and what you do NOT want to see"
+        required: true
+      language:
+        description: "Language for the one-line finding and reason (en, zh, or a language name)"
+        default: "en"
+      timezone:
+        description: "Your timezone, e.g. Europe/Helsinki; the feed's day starts at midnight there"
+        default: "UTC"
+      title:
+        description: "Feed title (blank = suggested from your description)"
+        default: ""
+      overwrite:
+        description: "Replace a profile that is already set up"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trawl-daily
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    uses: marveloushaotian/trawl-engine/.github/workflows/setup.yml@main
+    with:
+      description: ${{ github.event.inputs.description }}
+      language: ${{ github.event.inputs.language }}
+      timezone: ${{ github.event.inputs.timezone }}
+      title: ${{ github.event.inputs.title }}
+      overwrite: ${{ github.event.inputs.overwrite == 'true' }}
+    secrets: inherit

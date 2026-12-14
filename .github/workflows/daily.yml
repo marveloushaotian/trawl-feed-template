@@ -1,0 +1,39 @@
+name: daily
+
+on:
+  schedule:
+    # Hourly on purpose: GitHub delays scheduled runs by hours, so the engine runs once
+    # per local day on whichever trigger arrives first; the rest exit in seconds.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      window_days:
+        description: "Look-back window in days (blank = config default)"
+        default: ""
+      reset_today:
+        description: "Forget today's results and screen again"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Run everything, commit nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trawl-daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # the template itself has no feed to run
+    if: github.repository != 'marveloushaotian/trawl-feed-template'
+    uses: marveloushaotian/trawl-engine/.github/workflows/daily.yml@main
+    with:
+      scheduled: ${{ github.event_name == 'schedule' }}
+      window_days: ${{ github.event.inputs.window_days }}
+      reset_today: ${{ github.event.inputs.reset_today == 'true' }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
+    secrets: inherit

@@ -1,0 +1,27 @@
+name: backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month (2026-09), a list (2026-08,2026-09) or a range (2025-11..2026-08); about $1 a month"
+        required: true
+      replace:
+        description: "Fetch these months again; only papers never graded are paid for"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trawl-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    uses: marveloushaotian/trawl-engine/.github/workflows/backfill.yml@main
+    with:
+      month: ${{ github.event.inputs.month }}
+      replace: ${{ github.event.inputs.replace == 'true' }}
+    secrets: inherit
