@@ -48,8 +48,8 @@ it into a file, an issue or a commit, because the repository may be public.
    web page and the RSS feed need a public repository, and Actions minutes are
    unlimited there. A private repository works too, without them.
 
-2. **Add the key.** Get one at [console.anthropic.com](https://console.anthropic.com)
-   if you have none. In your new repository: **Settings > Secrets and variables >
+2. **Add the key.** Use the key you were given, or get one at
+   [console.anthropic.com](https://console.anthropic.com). In your new repository: **Settings > Secrets and variables >
    Actions > New repository secret**. Name: `ANTHROPIC_API_KEY`. Secret: the key.
    Only workflows in your repository can read it; nobody sees it, you included.
    Optionally add `NCBI_API_KEY` too (a free key from your NCBI account), which
