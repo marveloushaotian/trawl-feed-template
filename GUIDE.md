@@ -1,11 +1,24 @@
 # trawl: your own daily literature feed
 
-Every day trawl collects new bioRxiv and medRxiv preprints and new journal
-articles (Crossref and PubMed), has Claude grade each abstract against a
-description of your research, and lists the few worth reading in this
-repository's README: title, journal, date, a one-line finding and a one-line
-reason it matters to you. Everything it selects is also kept in a
-month-by-month archive.
+Every day trawl collects new papers from PubMed, bioRxiv, medRxiv and the journals
+you choose. Claude reads each abstract and grades it against a description of your
+research, and only the papers worth your time make the list, each with a one-line
+key finding and a note on why it matters to you.
+
+**[Create your own copy →](https://github.com/new?template_name=trawl-feed-template&template_owner=marveloushaotian)**
+About 15 minutes in the browser: no code, nothing to install. It costs about
+$0.15 to set up and $1–2 a month to run, paid with your own Anthropic API key.
+
+What you get:
+
+- **A web page** with the last two weeks and the whole archive: search, a filter by
+  grade, read marks, and keys to move through it. Also an RSS feed, and the list on
+  your repository's front page.
+- **👎 / 👍 on every paper.** Once a week the feed turns your clicks into a change to
+  what it selects, and checks that the change will not flood or empty your list.
+- **Forms for everything else**: add or remove journals, change settings, undo a
+  change, screen past months. Names, links and titles can be typed loosely; every
+  answer says how it read them.
 
 Two rows from a test feed set up for coral reef microbiomes:
 
@@ -22,19 +35,21 @@ It runs on GitHub Actions. Nothing runs on your computer, and you write no code.
 The code lives in [trawl-engine](https://github.com/marveloushaotian/trawl-engine);
 this repository only holds your description, your settings and your results.
 
-## Setting it up (about ten minutes)
+## Setting it up (about 15 minutes)
 
 You need a GitHub account and an Anthropic API key (`sk-ant-...`). If someone
 gave you a key, it belongs only in the repository secret of step 2: never paste
 it into a file, an issue or a commit, because the repository may be public.
 
-1. **Make your own copy.** At the top of the template's page, click
-   **Use this template > Create a new repository**. Give it a name, choose public
-   or private, and create it. Public is simplest: Actions minutes are free and
-   unlimited. A private repository has 2,000 free minutes a month, which the
-   daily runs fit into easily, but a long backfill does not.
+1. **Make your own copy.** Click
+   [Create your own copy](https://github.com/new?template_name=trawl-feed-template&template_owner=marveloushaotian)
+   (or **Use this template > Create a new repository** at the top of this page).
+   Give it a name, choose **Public**, and create it. On a free GitHub account the
+   web page and the RSS feed need a public repository, and Actions minutes are
+   unlimited there. A private repository works too, without them.
 
-2. **Add the key.** In your new repository: **Settings > Secrets and variables >
+2. **Add the key.** Get one at [console.anthropic.com](https://console.anthropic.com)
+   if you have none. In your new repository: **Settings > Secrets and variables >
    Actions > New repository secret**. Name: `ANTHROPIC_API_KEY`. Secret: the key.
    Only workflows in your repository can read it; nobody sees it, you included.
    Optionally add `NCBI_API_KEY` too (a free key from your NCBI account), which
@@ -58,6 +73,10 @@ it into a file, an issue or a commit, because the repository may be public.
    Claude writes your research profile (`config/profile.md`) and where to look
    (`config/sources.yaml`), and a first screen of the last seven days fills the
    repository's front page.
+
+4. **Turn on the web page.** **Settings > Pages**, *Deploy from a branch*, branch
+   `main`, folder `/docs`, Save. The answer in step 3 links there and gives the
+   page's address.
 
 From then on it runs by itself once a day. You change it with the same kind of
 forms, below; you never need to edit a file, though you can.
